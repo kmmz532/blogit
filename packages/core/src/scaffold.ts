@@ -331,6 +331,10 @@ jobs:
           path: \${{ runner.temp }}/hugo_cache
           key: hugo-\${{ hashFiles('assets/**', 'hugo.toml', 'go.sum') }}
           restore-keys: hugo-
+      # go.sum をコミットしていないため、キャッシュから古いテーマが復元される。ビルドの前に最新のモジュールを取得する
+      - run: hugo mod get -u
+        env:
+          HUGO_CACHEDIR: \${{ runner.temp }}/hugo_cache
       # 公開 URL は GitHub が決定する（独自ドメインや、<owner>.github.io に設定した独自ドメイン配下の /<repo>/ に対応する）
       - id: pages
         uses: actions/configure-pages@v5
